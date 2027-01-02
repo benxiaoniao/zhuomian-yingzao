@@ -42,7 +42,7 @@
         # 跟到包裹层的高度上（包裹层不拉伸时高度由内容定，100% 就等于内容高，不会乱长）。
         # 用 height:100% 而不是 flex-grow：用户自己 设样式("height:…") 是内联的，照样盖得过它
         ".营造-项{min-width:0;min-height:0}",
-        ".营造-项>.营造-布局,.营造-项>.营造-列表框,.营造-项>.营造-表格,.营造-项>.营造-滚动区,.营造-项>.营造-标签页,.营造-项>.营造-分组框,.营造-项>.营造-多行输入,.营造-项>.营造-分隔竖{height:100%}",
+        ".营造-项>.营造-布局,.营造-项>.营造-列表框,.营造-项>.营造-表格,.营造-项>.营造-滚动区,.营造-项>.营造-标签页,.营造-项>.营造-分组框,.营造-项>.营造-多行输入,.营造-项>.营造-分隔竖,.营造-项>.营造-树,.营造-项>.营造-拆分器{height:100%}",
         # ---- 文本 ----
         ".营造-标签{user-select:none}",
         ".营造-标签.营造-文本{white-space:pre-wrap}",
@@ -60,6 +60,9 @@
         "textarea.营造-多行本体{resize:none;flex:1 1 auto;min-height:60px}",
         ".营造-表单{margin:0}",
         ".营造-选本体{appearance:auto;cursor:pointer}",
+        # 日期框/时间框/数字框（0.2.4）：沿用 营造-输入本体 的皮；数字框右对齐更像数字
+        ".营造-日期本体{cursor:pointer}",
+        ".营造-数字本体{text-align:right}",
         # ---- 勾选 ----
         ".营造-勾行{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}",
         ".营造-勾本体{width:16px;height:16px;accent-color:var(--主);cursor:pointer;flex:0 0 auto}",
@@ -125,10 +128,38 @@
         ".营造-表本体{width:100%;border-collapse:collapse}",
         ".营造-表头行{background:var(--面浮)}",
         ".营造-表头格{text-align:left;padding:7px 12px;font-size:13px;color:var(--弱);border-bottom:1px solid var(--线);user-select:none;position:sticky;top:0;background:var(--面浮)}",
+        # 表格列宽与表头排序（0.2.4）
+        ".营造-表定宽{table-layout:fixed}",
+        ".营造-表头格.营造-可排{cursor:pointer}",
+        ".营造-表头格.营造-可排:hover{color:var(--字)}",
         ".营造-表行{cursor:pointer;user-select:none}",
         ".营造-表格格{padding:6px 12px;border-bottom:1px solid var(--线)}",
         ".营造-表行:hover{background:var(--面浮)}",
         ".营造-表行.营造-选中{background:var(--选中底)}",
+        # 可编辑格子（0.2.2）：格子里是 input，平时透明，悬停有边、聚焦高亮
+        ".营造-表格格.营造-可改{padding:2px 4px}",
+        "input.营造-格输入{width:100%;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--字);font:inherit;padding:4px 8px;outline:none;user-select:text}",
+        "input.营造-格输入:hover{border-color:var(--线)}",
+        "input.营造-格输入:focus{border-color:var(--主);background:var(--输入底);box-shadow:0 0 0 2px color-mix(in srgb,var(--主) 25%,transparent)}",
+        # ---- 树（0.2.2）----
+        ".营造-树{border:1px solid var(--线);border-radius:6px;background:var(--面);overflow:auto;padding:2px 0}",
+        ".营造-树行{display:flex;align-items:center;padding:5px 8px;cursor:pointer;user-select:none}",
+        ".营造-树行:hover{background:var(--面浮)}",
+        ".营造-树行.营造-选中{background:var(--选中底)}",
+        ".营造-树箭{flex:0 0 18px;text-align:center;color:var(--弱);font-size:12px;line-height:1}",
+        ".营造-树箭:hover{color:var(--字)}",
+        ".营造-树叶{flex:0 0 18px}",
+        ".营造-树文{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+        # ---- 拆分器（0.2.2）：甲乙两区 + 中间 5px 把手（拖动由页面交互脚本管）----
+        ".营造-拆分器{display:flex;min-width:0;min-height:0}",
+        ".营造-拆分器.营造-拆横{flex-direction:row}",
+        ".营造-拆分器.营造-拆竖{flex-direction:column}",
+        ".营造-拆区{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}",
+        ".营造-拆区>.营造-布局,.营造-拆区>.营造-列表框,.营造-拆区>.营造-表格,.营造-拆区>.营造-滚动区,.营造-拆区>.营造-标签页,.营造-拆区>.营造-分组框,.营造-拆区>.营造-多行输入,.营造-拆区>.营造-树{flex:1;min-width:0;min-height:0}",
+        ".营造-拆把手{flex:0 0 5px;background:var(--线);user-select:none;transition:background .12s}",
+        ".营造-拆横>.营造-拆把手{cursor:col-resize}",
+        ".营造-拆竖>.营造-拆把手{cursor:row-resize}",
+        ".营造-拆把手:hover,.营造-拆把手:active{background:var(--主)}",
         # ---- 工具栏 ----
         ".营造-工具栏{display:flex;align-items:center;gap:6px;background:var(--面);border:1px solid var(--线);border-radius:8px;padding:6px 8px}",
         "button.营造-工具钮{border:none;background:transparent;color:var(--字);padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;border-radius:6px;user-select:none}",
