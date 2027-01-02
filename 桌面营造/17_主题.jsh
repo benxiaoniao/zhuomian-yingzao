@@ -95,6 +95,9 @@
         "button.营造-页钮{border:none;border-bottom:2px solid transparent;background:transparent;color:var(--弱);padding:7px 14px;font:inherit;cursor:pointer}",
         "button.营造-页钮:hover{color:var(--字);background:var(--面浮)}",
         "button.营造-页钮.营造-当前{color:var(--主);border-bottom-color:var(--主)}",
+        # 标签页 ×（0.2.6）
+        ".营造-页关{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:8px;margin-left:6px;font-size:12px;line-height:1;color:var(--弱);vertical-align:middle}",
+        ".营造-页关:hover{background:var(--面浮);color:var(--险)}",
         ".营造-标签页{display:flex;flex-direction:column;min-height:0}",
         ".营造-页身{flex:1;min-height:0;display:flex;flex-direction:column}",
         ".营造-页面{flex:1;min-height:0;display:flex;flex-direction:column}",
@@ -146,6 +149,9 @@
         ".营造-列宽柄:hover,.营造-列宽柄.营造-拖宽中{background:var(--主)}",
         ".营造-表行{cursor:pointer;user-select:none}",
         ".营造-表格格{padding:6px 12px;border-bottom:1px solid var(--线)}",
+        # 列对齐（0.2.6）：表头与格一起；可编辑格里的 input 也跟随
+        ".营造-对齐中{text-align:center}",
+        ".营造-对齐右{text-align:right}",
         ".营造-表行:hover{background:var(--面浮)}",
         ".营造-表行.营造-选中{background:var(--选中底)}",
         # 可编辑格子（0.2.2）：格子里是 input，平时透明，悬停有边、聚焦高亮
@@ -164,6 +170,11 @@
         # 树节点复选框（0.2.5）
         ".营造-树勾盒{width:15px;height:15px;accent-color:var(--主);margin:0 6px 0 0;flex:0 0 auto;cursor:pointer}",
         ".营造-树文{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+        # 树节点图标与禁用（0.2.6）
+        ".营造-树图{flex:0 0 auto;margin:0 4px 0 0;font-size:13px;line-height:1}",
+        ".营造-树行.营造-禁用行{color:var(--弱);cursor:default}",
+        ".营造-树行.营造-禁用行 .营造-树文,.营造-树行.营造-禁用行 .营造-树箭,.营造-树行.营造-禁用行 .营造-树图{opacity:.55;pointer-events:none}",
+        ".营造-树行.营造-禁用行:hover{background:transparent}",
         # ---- 拆分器（0.2.2）：甲乙两区 + 中间 5px 把手（拖动由页面交互脚本管）----
         ".营造-拆分器{display:flex;min-width:0;min-height:0}",
         ".营造-拆分器.营造-拆横{flex-direction:row}",
