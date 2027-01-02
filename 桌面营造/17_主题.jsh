@@ -67,6 +67,15 @@
         ".营造-勾行{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}",
         ".营造-勾本体{width:16px;height:16px;accent-color:var(--主);cursor:pointer;flex:0 0 auto}",
         ".营造-勾文{user-select:none}",
+        # 开关（0.2.5）：藏在 label 里的复选输入 + 两个 span 画的轨与钮
+        ".营造-开关行{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}",
+        ".营造-开基本体{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}",
+        ".营造-开关槽{position:relative;display:inline-block;flex:0 0 auto;width:38px;height:22px;border-radius:11px;background:var(--面浮);border:1px solid var(--线);box-sizing:border-box;transition:background .15s,border-color .15s}",
+        ".营造-开关钮{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--面);box-shadow:0 1px 3px var(--阴影);transition:left .15s}",
+        ".营造-开基本体:checked+.营造-开关槽{background:var(--主);border-color:var(--主)}",
+        ".营造-开基本体:checked+.营造-开关槽 .营造-开关钮{left:18px}",
+        ".营造-开基本体:focus-visible+.营造-开关槽{box-shadow:0 0 0 2px color-mix(in srgb,var(--主) 30%,transparent)}",
+        ".营造-开关文{user-select:none}",
         # ---- 滑块/进度 ----
         ".营造-滑块本体{width:100%;accent-color:var(--主);cursor:pointer}",
         ".营造-进度轨道{height:8px;border-radius:4px;background:var(--面浮);border:1px solid var(--线);overflow:hidden}",
@@ -132,6 +141,9 @@
         ".营造-表定宽{table-layout:fixed}",
         ".营造-表头格.营造-可排{cursor:pointer}",
         ".营造-表头格.营造-可排:hover{color:var(--字)}",
+        # 列宽拖动柄（0.2.5）：贴表头格右缘的一条细条，鼠标变左右箭头
+        ".营造-列宽柄{position:absolute;top:0;right:0;width:6px;height:100%;cursor:col-resize;user-select:none}",
+        ".营造-列宽柄:hover,.营造-列宽柄.营造-拖宽中{background:var(--主)}",
         ".营造-表行{cursor:pointer;user-select:none}",
         ".营造-表格格{padding:6px 12px;border-bottom:1px solid var(--线)}",
         ".营造-表行:hover{background:var(--面浮)}",
@@ -149,6 +161,8 @@
         ".营造-树箭{flex:0 0 18px;text-align:center;color:var(--弱);font-size:12px;line-height:1}",
         ".营造-树箭:hover{color:var(--字)}",
         ".营造-树叶{flex:0 0 18px}",
+        # 树节点复选框（0.2.5）
+        ".营造-树勾盒{width:15px;height:15px;accent-color:var(--主);margin:0 6px 0 0;flex:0 0 auto;cursor:pointer}",
         ".营造-树文{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
         # ---- 拆分器（0.2.2）：甲乙两区 + 中间 5px 把手（拖动由页面交互脚本管）----
         ".营造-拆分器{display:flex;min-width:0;min-height:0}",
